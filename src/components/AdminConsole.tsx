@@ -4,6 +4,8 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ApiClientError,
+  DEFAULT_SEED_PHOTO_URL,
+  IS_STATIC_PREVIEW,
   archiveAdminProduct,
   fetchAdminDealers,
   fetchAdminProducts,
@@ -298,7 +300,7 @@ export function AdminConsole() {
     setPfSpec(existing?.specText || "");
     setPfCategory(existing?.category || "PRODUCT_CATEGORY_BIO_FERTILIZER");
     setPfStock(existing?.stockStatus || "STOCK_STATUS_IN_STOCK");
-    setPfPhotoPreview(existing?.photoUrl || "/uploads/products/seed-rhizoplus.jpg");
+    setPfPhotoPreview(existing?.photoUrl || DEFAULT_SEED_PHOTO_URL);
     setPfUsingDefaultPhoto(existing ? existing.usingDefaultPhoto : true);
     setPfPdfName(existing?.specPdfName || "");
     setPfPhotoNote(
@@ -571,6 +573,23 @@ export function AdminConsole() {
               </div>
             </div>
           </div>
+
+          {IS_STATIC_PREVIEW && (
+            <p
+              style={{
+                fontSize: 12.5,
+                lineHeight: 1.5,
+                color: "var(--muted)",
+                background: "var(--ivory)",
+                border: "1px solid var(--warm-line)",
+                borderRadius: 8,
+                padding: "9px 12px",
+                margin: "0 0 14px",
+              }}
+            >
+              Static preview mode · Sign in with admin / admin123 or staff / staff123. Changes stay local to this browser.
+            </p>
+          )}
 
           <form id="login-form" onSubmit={handleLogin}>
             {loginError && <div className="form-err">{loginError}</div>}

@@ -1,3 +1,27 @@
+import { ApiClientError } from "./errors";
+import {
+  PREVIEW_DEFAULT_PHOTO_URL,
+  previewArchiveAdminProduct,
+  previewFetchAdminDealers,
+  previewFetchAdminProducts,
+  previewFetchAdminQuotes,
+  previewFetchAdminSettings,
+  previewFetchCurrentUser,
+  previewFetchPublicProducts,
+  previewFetchPublicSettings,
+  previewLoginAdmin,
+  previewLogoutAdmin,
+  previewResetProductPhotoToDefault,
+  previewSaveAdminProduct,
+  previewSubmitDealerInquiry,
+  previewSubmitQuote,
+  previewUpdateAdminDealer,
+  previewUpdateAdminQuote,
+  previewUpdateAdminSettings,
+  previewUpdateProductStock,
+  previewUploadProductPhotoFile,
+  previewUploadProductSpecPdf,
+} from "./staticPreview";
 import type {
   AdminDealerApplicationDTO,
   AdminProductDTO,
@@ -18,19 +42,19 @@ import type {
   StockStatus,
 } from "./types";
 
-export class ApiClientError extends Error {
-  public readonly code: string;
-  public readonly traceId: string;
+export { ApiClientError };
 
-  constructor(message: string, code: string, traceId: string) {
-    super(message);
-    this.code = code;
-    this.traceId = traceId;
-  }
-}
+const API_BASE = (process.env.NEXT_PUBLIC_API_BASE_URL || "").replace(/\/+$/, "");
+
+export const IS_STATIC_PREVIEW =
+  process.env.NEXT_PUBLIC_STATIC_PREVIEW === "true" && !process.env.NEXT_PUBLIC_API_BASE_URL;
+
+export const DEFAULT_SEED_PHOTO_URL = IS_STATIC_PREVIEW
+  ? PREVIEW_DEFAULT_PHOTO_URL
+  : "/uploads/products/seed-rhizoplus.jpg";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(path, {
+  const res = await fetch(`${API_BASE}${path}`, {
     credentials: "include",
     ...init,
     headers: {
@@ -49,10 +73,16 @@ async function request<T>(path: string, init?: RequestInit): Promise<T> {
 }
 
 export function fetchPublicProducts(): Promise<{ products: PublicProductDTO[] }> {
+  if (IS_STATIC_PREVIEW) {
+    return previewFetchPublicProducts();
+  }
   return request<{ products: PublicProductDTO[] }>("/api/v1/catalog/products?limit=100");
 }
 
 export function fetchPublicSettings(): Promise<BusinessSettingsDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewFetchPublicSettings();
+  }
   return request<BusinessSettingsDTO>("/api/v1/settings/public");
 }
 
@@ -66,6 +96,9 @@ export function submitQuote(body: {
   buyerNotes: string;
   items: { productId: string; variantCode: string; cases: number }[];
 }): Promise<QuoteResponseDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewSubmitQuote(body);
+  }
   return request<QuoteResponseDTO>("/api/v1/quotes", {
     method: "POST",
     body: JSON.stringify(body),
@@ -78,6 +111,9 @@ export function submitDealerInquiry(body: {
   whatsappPhone: string;
   location: string;
 }): Promise<DealerApplicationResponseDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewSubmitDealerInquiry(body);
+  }
   return request<DealerApplicationResponseDTO>("/api/v1/dealers", {
     method: "POST",
     body: JSON.stringify(body),
@@ -85,6 +121,9 @@ export function submitDealerInquiry(body: {
 }
 
 export function loginAdmin(username: string, password: string): Promise<LoginResponseDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewLoginAdmin(username, password);
+  }
   return request<LoginResponseDTO>("/api/v1/auth/login", {
     method: "POST",
     body: JSON.stringify({ username, password }),
@@ -92,14 +131,23 @@ export function loginAdmin(username: string, password: string): Promise<LoginRes
 }
 
 export function logoutAdmin(): Promise<null> {
+  if (IS_STATIC_PREVIEW) {
+    return previewLogoutAdmin();
+  }
   return request<null>("/api/v1/auth/logout", { method: "POST" });
 }
 
 export function fetchCurrentUser(): Promise<AuthUserDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewFetchCurrentUser();
+  }
   return request<AuthUserDTO>("/api/v1/auth/me");
 }
 
 export function fetchAdminProducts(): Promise<{ products: AdminProductDTO[] }> {
+  if (IS_STATIC_PREVIEW) {
+    return previewFetchAdminProducts();
+  }
   return request<{ products: AdminProductDTO[] }>("/api/v1/admin/products?limit=200");
 }
 
@@ -126,6 +174,9 @@ export interface UpsertProductInput {
 }
 
 export function saveAdminProduct(productId: string | null, input: UpsertProductInput): Promise<AdminProductDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewSaveAdminProduct(productId, input);
+  }
   const path = productId ? `/api/v1/admin/products/${encodeURIComponent(productId)}` : "/api/v1/admin/products";
   return request<AdminProductDTO>(path, {
     method: productId ? "PUT" : "POST",
@@ -134,6 +185,9 @@ export function saveAdminProduct(productId: string | null, input: UpsertProductI
 }
 
 export function updateProductStock(productId: string, stockStatus: StockStatus): Promise<AdminProductDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewUpdateProductStock(productId, stockStatus);
+  }
   return request<AdminProductDTO>(`/api/v1/admin/products/${encodeURIComponent(productId)}/stock`, {
     method: "PATCH",
     body: JSON.stringify({ stockStatus }),
@@ -141,12 +195,18 @@ export function updateProductStock(productId: string, stockStatus: StockStatus):
 }
 
 export function archiveAdminProduct(productId: string): Promise<null> {
+  if (IS_STATIC_PREVIEW) {
+    return previewArchiveAdminProduct(productId);
+  }
   return request<null>(`/api/v1/admin/products/${encodeURIComponent(productId)}`, {
     method: "DELETE",
   });
 }
 
 export function uploadProductPhotoFile(productId: string, file: File): Promise<MediaUploadResponseDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewUploadProductPhotoFile(productId, file);
+  }
   const form = new FormData();
   form.append("file", file);
   return request<MediaUploadResponseDTO>(`/api/v1/admin/products/${encodeURIComponent(productId)}/photo`, {
@@ -156,12 +216,18 @@ export function uploadProductPhotoFile(productId: string, file: File): Promise<M
 }
 
 export function resetProductPhotoToDefault(productId: string): Promise<MediaUploadResponseDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewResetProductPhotoToDefault(productId);
+  }
   return request<MediaUploadResponseDTO>(`/api/v1/admin/products/${encodeURIComponent(productId)}/photo`, {
     method: "DELETE",
   });
 }
 
 export function uploadProductSpecPdf(productId: string, file: File): Promise<MediaUploadResponseDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewUploadProductSpecPdf(productId, file);
+  }
   const form = new FormData();
   form.append("file", file);
   return request<MediaUploadResponseDTO>(`/api/v1/admin/products/${encodeURIComponent(productId)}/spec-pdf`, {
@@ -171,10 +237,16 @@ export function uploadProductSpecPdf(productId: string, file: File): Promise<Med
 }
 
 export function fetchAdminQuotes(): Promise<{ quotes: AdminQuoteDTO[] }> {
+  if (IS_STATIC_PREVIEW) {
+    return previewFetchAdminQuotes();
+  }
   return request<{ quotes: AdminQuoteDTO[] }>("/api/v1/admin/quotes?limit=200");
 }
 
 export function updateAdminQuote(refId: string, status: QuoteStatus, internalNotes: string): Promise<AdminQuoteDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewUpdateAdminQuote(refId, status, internalNotes);
+  }
   return request<AdminQuoteDTO>(`/api/v1/admin/quotes/${encodeURIComponent(refId)}`, {
     method: "PATCH",
     body: JSON.stringify({ status, internalNotes }),
@@ -182,6 +254,9 @@ export function updateAdminQuote(refId: string, status: QuoteStatus, internalNot
 }
 
 export function fetchAdminDealers(): Promise<{ applications: AdminDealerApplicationDTO[] }> {
+  if (IS_STATIC_PREVIEW) {
+    return previewFetchAdminDealers();
+  }
   return request<{ applications: AdminDealerApplicationDTO[] }>("/api/v1/admin/dealers?limit=200");
 }
 
@@ -190,6 +265,9 @@ export function updateAdminDealer(
   status: DealerStatus,
   internalNotes: string
 ): Promise<AdminDealerApplicationDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewUpdateAdminDealer(refId, status, internalNotes);
+  }
   return request<AdminDealerApplicationDTO>(`/api/v1/admin/dealers/${encodeURIComponent(refId)}`, {
     method: "PATCH",
     body: JSON.stringify({ status, internalNotes }),
@@ -197,10 +275,16 @@ export function updateAdminDealer(
 }
 
 export function fetchAdminSettings(): Promise<BusinessSettingsDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewFetchAdminSettings();
+  }
   return request<BusinessSettingsDTO>("/api/v1/admin/settings");
 }
 
 export function updateAdminSettings(settings: BusinessSettingsDTO): Promise<BusinessSettingsDTO> {
+  if (IS_STATIC_PREVIEW) {
+    return previewUpdateAdminSettings(settings);
+  }
   return request<BusinessSettingsDTO>("/api/v1/admin/settings", {
     method: "PUT",
     body: JSON.stringify(settings),
