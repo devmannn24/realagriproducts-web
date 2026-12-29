@@ -560,13 +560,15 @@ export function AdminConsole() {
     return (
       <div style={{ minHeight: "100vh", display: "grid", placeItems: "center", background: "var(--slate-deep)", padding: 20 }}>
         <div className="form-card" style={{ width: "min(400px, 100%)", padding: 28 }}>
-          <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 18 }}>
-            <span style={{ color: "var(--gold-dark)", display: "inline-flex" }}>
-              <BrandMark className="w-6 h-6" />
-            </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 20 }}>
+            <BrandMark className="w-10 h-10 shrink-0" variant="light" />
             <div>
-              <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 500, margin: 0 }}>RealAgriProducts</h1>
-              <p style={{ margin: 0, fontSize: 12.5, color: "var(--muted)" }}>Operations console · /admin</p>
+              <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 500, margin: 0, lineHeight: 1.05, letterSpacing: "-0.02em" }}>RealAgri</h1>
+              <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
+                <span style={{ display: "inline-block", width: 10, height: 1.5, background: "var(--leaf)", borderRadius: 1 }} aria-hidden="true" />
+                <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.05em", color: "var(--gold-dark)" }}>Products</span>
+                <span style={{ fontSize: 12, color: "var(--muted)" }}>· /admin</span>
+              </div>
             </div>
           </div>
 
@@ -625,14 +627,14 @@ export function AdminConsole() {
       />
       <aside className={`adm-sidebar ${sidebarOpen ? "open" : ""}`}>
         <div className="adm-sb-head">
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-            <span style={{ color: "var(--gold)", display: "inline-flex" }}>
-              <BrandMark className="w-5 h-5" />
-            </span>
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <BrandMark className="w-8 h-8 shrink-0" variant="dark" />
             <div>
-              <div style={{ fontFamily: "var(--font-serif)", fontSize: 17, fontWeight: 500 }}>RealAgriProducts</div>
-              <div style={{ fontFamily: "var(--font-mono)", fontSize: 11, color: "var(--dark-muted)" }}>
-                Operations · /admin
+              <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 500, lineHeight: 1.05, letterSpacing: "-0.02em" }}>RealAgri</div>
+              <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 2 }}>
+                <span style={{ display: "inline-block", width: 9, height: 1.5, background: "#4D9440", borderRadius: 1 }} aria-hidden="true" />
+                <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.05em", color: "var(--gold)" }}>Products</span>
+                <span style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--dark-muted)" }}>· /admin</span>
               </div>
             </div>
           </div>

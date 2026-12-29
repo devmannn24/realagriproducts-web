@@ -2,13 +2,28 @@ interface IconProps {
   className?: string;
 }
 
-export function BrandMark({ className = "w-5 h-5" }: IconProps) {
+interface BrandMarkProps extends IconProps {
+  variant?: "dark" | "light";
+}
+
+export function BrandMark({ className = "w-7 h-7", variant = "dark" }: BrandMarkProps) {
+  const isDark = variant === "dark";
+  const gold = isDark ? "#D4A24C" : "#9E6E1E";
+  const leaf = isDark ? "#4D9440" : "#2F6327";
+  const ink = isDark ? "#FCFBF8" : "#1E2225";
+  const midrib = isDark ? "#1E2225" : "#FCFBF8";
+
   return (
-    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M12 20V8" />
-      <path d="M12 12c-3.2 0-5.8-2.2-5.8-5.2 3.2 0 5.8 2.2 5.8 5.2Z" />
-      <path d="M12 10.5c3.2 0 5.8-2.2 5.8-5.2-3.2 0-5.8 2.2-5.8 5.2Z" />
-      <path d="M5 20h14" />
+    <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
+      <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke={gold} strokeWidth={2.4} />
+      <path d="M32 41V19" stroke={leaf} strokeWidth={3.4} strokeLinecap="round" />
+      <path d="M31.5 29C22.5 29 17 23.2 17 15C25.2 15 31.5 20.5 31.5 29Z" fill={leaf} />
+      <path d="M32.5 25C41.5 25 47 19.2 47 11C38.8 11 32.5 16.5 32.5 25Z" fill={leaf} />
+      <path d="M31 28.5L22.5 20.5" stroke={midrib} strokeWidth={1.5} strokeLinecap="round" />
+      <path d="M33 24.5L41.5 16.5" stroke={midrib} strokeWidth={1.5} strokeLinecap="round" />
+      <path d="M14 41.5H50" stroke={ink} strokeWidth={3.4} strokeLinecap="round" />
+      <path d="M18 47.5H46" stroke={gold} strokeWidth={3.1} strokeLinecap="round" />
+      <path d="M23 53.2H41" stroke={gold} strokeWidth={2.7} strokeLinecap="round" strokeOpacity={0.78} />
     </svg>
   );
 }

@@ -331,10 +331,14 @@ export function WholesalePortal() {
       <header className="rap-nav">
         <div className="rap-nav-inner">
           <a href="#top" className="rap-brand">
-            <span style={{ color: "var(--gold)", display: "inline-flex" }}>
-              <BrandMark className="w-5 h-5" />
+            <BrandMark className="w-8 h-8 shrink-0" variant="dark" />
+            <span className="rap-brand-stack">
+              <span className="rap-brand-main">{lang === "hi" ? "रियलएग्री" : "RealAgri"}</span>
+              <span className="rap-brand-sub">
+                <span className="rap-brand-dash" aria-hidden="true" />
+                <span>{lang === "hi" ? "प्रोडक्ट्स" : "Products"}</span>
+              </span>
             </span>
-            <span>RealAgriProducts</span>
           </a>
 
           <nav className="rap-nav-links" aria-label="Primary navigation">
@@ -853,7 +857,16 @@ export function WholesalePortal() {
         <div className="footer-inner">
           <div className="footer-grid">
             <div>
-              <h4 className="footer-h">RealAgriProducts</h4>
+              <div className="rap-brand" style={{ marginBottom: 10 }}>
+                <BrandMark className="w-8 h-8 shrink-0" variant="dark" />
+                <span className="rap-brand-stack">
+                  <span className="rap-brand-main">{lang === "hi" ? "रियलएग्री" : "RealAgri"}</span>
+                  <span className="rap-brand-sub">
+                    <span className="rap-brand-dash" aria-hidden="true" />
+                    <span>{lang === "hi" ? "प्रोडक्ट्स" : "Products"}</span>
+                  </span>
+                </span>
+              </div>
               <p className="footer-p">{t("footer_about")}</p>
             </div>
             <div>
