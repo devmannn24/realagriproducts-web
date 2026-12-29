@@ -19,6 +19,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     cap_moq_v: "Bulk lots only",
     cap_b2b_k: "100% B2B",
     cap_b2b_v: "Zero retail checkout",
+    rm_enable_motion: "Reduce Motion is on · Play preview animations",
     cat_eyebrow: "Wholesale catalog",
     cat_title: "Formulation catalog and case MOQ",
     cat_sub:
@@ -130,6 +131,7 @@ export const I18N: Record<Lang, Record<string, string>> = {
     cap_moq_v: "केवल थोक लॉट",
     cap_b2b_k: "100% B2B",
     cap_b2b_v: "खुदरा बिक्री नहीं",
+    rm_enable_motion: "रिड्यूस मोशन चालू है · एनीमेशन चलाएं",
     cat_eyebrow: "थोक कैटलॉग",
     cat_title: "फॉर्मूलेशन कैटलॉग और केस MOQ",
     cat_sub:

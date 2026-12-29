@@ -21,6 +21,13 @@ import type {
   PublicVariantDTO,
   QuoteResponseDTO,
 } from "@/lib/types";
+import {
+  CatalogAmbientBackdrop,
+  DealerAmbientBackdrop,
+  FooterAmbientBackdrop,
+  HeroBreezeBack,
+  HeroBreezeFront,
+} from "./AmbientBackdrop";
 import { EmptyCrateSvg } from "./EmptyCrateSvg";
 import { HeroSceneSvg } from "./HeroSceneSvg";
 import {
@@ -76,6 +83,13 @@ export function WholesalePortal() {
   const [selectedVariant, setSelectedVariant] = useState<Record<string, string>>({});
   const [slideIndex, setSlideIndex] = useState(0);
   const trackRef = useRef<HTMLDivElement | null>(null);
+  const scrollProgressRef = useRef<HTMLDivElement | null>(null);
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const heroBreezeBackRef = useRef<HTMLDivElement | null>(null);
+  const heroBreezeFrontRef = useRef<HTMLDivElement | null>(null);
+  const heroParallaxRef = useRef<HTMLDivElement | null>(null);
+  const dealerSectionRef = useRef<HTMLElement | null>(null);
+  const syncAmbientRef = useRef<() => void>(() => {});
 
   const [basket, setBasket] = useState<BasketItem[]>([]);
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -106,6 +120,202 @@ export function WholesalePortal() {
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);
+
+  useEffect(() => {
+    const heroEl = heroSectionRef.current;
+    const breezeBack = heroBreezeBackRef.current;
+    const breezeFront = heroBreezeFrontRef.current;
+    const parallaxEl = heroParallaxRef.current;
+    const dealerEl = dealerSectionRef.current;
+    const ivoryContours = document.querySelectorAll<HTMLElement>(".ivory-contours");
+
+    const prefersReduced = () =>
+      document.documentElement.dataset.motion !== "force" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    let heroHeight = heroEl ? Math.max(heroEl.offsetHeight, 1) : 640;
+    let ptrX = 0;
+    let ptrY = 0;
+    let rafId = 0;
+    let orientTimer = 0;
+
+    function measureHero() {
+      if (heroEl) {
+        heroHeight = Math.max(heroEl.offsetHeight, 1);
+      }
+    }
+
+    function updateScrollProgress() {
+      const bar = scrollProgressRef.current;
+      if (!bar || prefersReduced()) {
+        return;
+      }
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const ratio = Math.min(1, Math.max(0, window.scrollY / max));
+      bar.style.transform = `scaleX(${ratio.toFixed(4)})`;
+    }
+
+    function syncParallax() {
+      const reduced = prefersReduced();
+      const scrollY = window.scrollY || document.documentElement.scrollTop || 0;
+      if (parallaxEl) {
+        if (reduced) {
+          parallaxEl.style.transform = "";
+        } else {
+          const progress = Math.min(Math.max(scrollY / Math.max(heroHeight, 1), 0), 1);
+          const scrollShiftY = progress * 22;
+          parallaxEl.style.transform = `translate3d(${ptrX.toFixed(2)}px, ${(scrollShiftY + ptrY).toFixed(2)}px, 0) scale(1.06)`;
+        }
+      }
+      if (ivoryContours.length) {
+        if (reduced) {
+          ivoryContours.forEach((el) => el.style.setProperty("--ivory-drift", "0px"));
+        } else {
+          const docMax = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+          const docProgress = Math.min(Math.max(scrollY / docMax, 0), 1);
+          const drift = `${(-14 + docProgress * 28).toFixed(2)}px`;
+          ivoryContours.forEach((el) => el.style.setProperty("--ivory-drift", drift));
+        }
+      }
+    }
+
+    function syncAll() {
+      measureHero();
+      updateScrollProgress();
+      syncParallax();
+    }
+
+    syncAmbientRef.current = syncAll;
+
+    function setWindVars(el: HTMLDivElement | null, x: number, y: number) {
+      if (!el) {
+        return;
+      }
+      el.style.setProperty("--wx", `${x.toFixed(1)}px`);
+      el.style.setProperty("--wy", `${y.toFixed(1)}px`);
+    }
+
+    function scheduleSync() {
+      if (rafId) {
+        return;
+      }
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateScrollProgress();
+        syncParallax();
+      });
+    }
+
+    function handleResize() {
+      measureHero();
+      scheduleSync();
+    }
+
+    function handleOrientationChange() {
+      window.clearTimeout(orientTimer);
+      orientTimer = window.setTimeout(() => {
+        syncAll();
+      }, 120);
+    }
+
+    function handlePointerMove(e: PointerEvent) {
+      if (!heroEl || prefersReduced()) {
+        return;
+      }
+      const rect = heroEl.getBoundingClientRect();
+      const nx = (e.clientX - rect.left) / Math.max(rect.width, 1) - 0.5;
+      const ny = (e.clientY - rect.top) / Math.max(rect.height, 1) - 0.5;
+      setWindVars(breezeBack, nx * 12, ny * 6);
+      setWindVars(breezeFront, nx * 20, ny * 9);
+      ptrX = -nx * 8;
+      ptrY = -ny * 6;
+      syncParallax();
+    }
+
+    function handlePointerLeave() {
+      setWindVars(breezeBack, 0, 0);
+      setWindVars(breezeFront, 0, 0);
+      ptrX = 0;
+      ptrY = 0;
+      syncParallax();
+    }
+
+    let io: IntersectionObserver | null = null;
+    if (dealerEl) {
+      if ("IntersectionObserver" in window) {
+        io = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              if (entry.isIntersecting || (entry.rootBounds && entry.rootBounds.height === 0)) {
+                dealerEl.classList.add("is-inview");
+                io?.disconnect();
+                break;
+              }
+            }
+          },
+          { threshold: 0.08 }
+        );
+        io.observe(dealerEl);
+      } else {
+        dealerEl.classList.add("is-inview");
+      }
+    }
+
+    let ro: ResizeObserver | null = null;
+    if ("ResizeObserver" in window && heroEl) {
+      ro = new ResizeObserver(() => {
+        measureHero();
+        syncParallax();
+      });
+      ro.observe(heroEl);
+    }
+
+    window.addEventListener("scroll", scheduleSync, { passive: true });
+    window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("orientationchange", handleOrientationChange);
+
+    if (finePointer && heroEl) {
+      heroEl.addEventListener("pointermove", handlePointerMove, { passive: true });
+      heroEl.addEventListener("pointerleave", handlePointerLeave, { passive: true });
+    }
+
+    syncAll();
+    const mountRaf = window.requestAnimationFrame(syncAll);
+
+    return () => {
+      window.cancelAnimationFrame(mountRaf);
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.clearTimeout(orientTimer);
+      window.removeEventListener("scroll", scheduleSync);
+      window.removeEventListener("resize", handleResize);
+      window.removeEventListener("orientationchange", handleOrientationChange);
+      if (finePointer && heroEl) {
+        heroEl.removeEventListener("pointermove", handlePointerMove);
+        heroEl.removeEventListener("pointerleave", handlePointerLeave);
+      }
+      ro?.disconnect();
+      io?.disconnect();
+    };
+  }, []);
+
+  function handleEnableMotion() {
+    document.documentElement.dataset.motion = "force";
+    syncAmbientRef.current();
+    const targets = document.querySelectorAll<HTMLElement>(
+      ".hero-copy .hero-eyebrow, .hero-copy .hero-title, .hero-copy .hero-desc, .hero-copy .hero-ctas, .hero-caption-strip"
+    );
+    targets.forEach((el) => {
+      el.style.animation = "none";
+      void el.offsetWidth;
+      el.style.animation = "";
+    });
+    window.requestAnimationFrame(() => {
+      syncAmbientRef.current();
+    });
+  }
 
   useEffect(() => {
     let active = true;
@@ -395,12 +605,14 @@ export function WholesalePortal() {
             </button>
           </div>
         </div>
+        <div className="scroll-progress" id="scroll-progress" ref={scrollProgressRef} aria-hidden="true" />
       </header>
 
       <main id="top">
-        <section className="rap-hero" id="hero-section">
+        <section className="rap-hero" id="hero-section" ref={heroSectionRef}>
+          <HeroBreezeBack containerRef={heroBreezeBackRef} />
           <div className="rap-hero-inner">
-            <div>
+            <div className="hero-copy">
               <p className="hero-eyebrow">{t("hero_eyebrow")}</p>
               <h1 className="hero-title">{t("hero_title")}</h1>
               <p className="hero-desc">{t("hero_desc")}</p>
@@ -412,11 +624,22 @@ export function WholesalePortal() {
                   {t("hero_cta_dealer")}
                 </a>
               </div>
+              <button
+                type="button"
+                className="rm-override-btn"
+                id="btn-enable-motion"
+                onClick={handleEnableMotion}
+              >
+                {t("rm_enable_motion")}
+              </button>
             </div>
 
             <figure className="hero-frame" style={{ margin: 0 }}>
               <div className="hero-svg-wrap">
-                <HeroSceneSvg />
+                <div className="hero-media-parallax" id="hero-media-parallax" ref={heroParallaxRef}>
+                  <HeroSceneSvg />
+                </div>
+                <div className="hero-sun-sheen" aria-hidden="true" />
               </div>
               <figcaption className="hero-caption-strip">
                 <div className="hero-cap-cell">
@@ -434,9 +657,12 @@ export function WholesalePortal() {
               </figcaption>
             </figure>
           </div>
+          <HeroBreezeFront containerRef={heroBreezeFrontRef} />
         </section>
 
-        <section className="rap-section" id="catalog-section">
+        <section className="catalog-section" id="catalog-section">
+          <CatalogAmbientBackdrop />
+          <div className="rap-section">
           <p className="sec-eyebrow">{t("cat_eyebrow")}</p>
           <h2 className="sec-title">{t("cat_title")}</h2>
           <p className="sec-sub">{t("cat_sub")}</p>
@@ -719,9 +945,11 @@ export function WholesalePortal() {
               })}
             </div>
           )}
+          </div>
         </section>
 
-        <section className="dealer-section" id="dealer-section">
+        <section className="dealer-section" id="dealer-section" ref={dealerSectionRef}>
+          <DealerAmbientBackdrop />
           <div className="rap-section">
             <div className="dealer-split">
               <div>
@@ -853,7 +1081,8 @@ export function WholesalePortal() {
         </section>
       </main>
 
-      <footer className="rap-footer">
+      <footer className="rap-footer" id="rap-footer">
+        <FooterAmbientBackdrop />
         <div className="footer-inner">
           <div className="footer-grid">
             <div>

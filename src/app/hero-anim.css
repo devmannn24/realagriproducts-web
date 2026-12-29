@@ -102,24 +102,333 @@
     100%    { opacity: 0; transform: translate3d(0, 10px, 0) scale(0.7); }
   }
 
-.harvest-mote {
-    position: absolute;
-    border-radius: 50%;
-    background: #E5B75B;
-    pointer-events: none;
-    will-change: transform, opacity;
-    animation: rapMoteFloat 9s ease-in-out infinite;
-  }
+/* Header Scroll Progress Bar */
+.scroll-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--gold);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  z-index: 2;
+}
 
-.harvest-mote { opacity: 0.4; }
+/* Pure GPU CSS/SVG Botanical Breeze */
+.breeze-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(var(--wx, 0px), var(--wy, 0px), 0);
+  transition: transform 420ms var(--ease);
+  will-change: transform;
+}
+
+.breeze-back {
+  z-index: 1;
+}
+
+.breeze-front {
+  z-index: 3;
+}
+
+.drift-leaf {
+  position: absolute;
+  left: 0;
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+  backface-visibility: hidden;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.22));
+}
+
+.dl-1 { top: 10%; width: 28px; height: 18px; opacity: 0.54; animation: rapLeafDriftA 16s linear -1.5s infinite; }
+.dl-2 { top: 26%; width: 22px; height: 14px; opacity: 0.44; animation: rapLeafDriftB 19s linear -5.2s infinite; }
+.dl-3 { top: 50%; width: 32px; height: 20px; opacity: 0.52; animation: rapLeafDriftA 17.5s linear -9.4s infinite; }
+.dl-4 { top: 68%; width: 25px; height: 16px; opacity: 0.48; animation: rapLeafDriftB 21s linear -13.1s infinite; }
+.dl-5 { top: 84%; width: 34px; height: 21px; opacity: 0.56; animation: rapLeafDriftA 14.5s linear -16.8s infinite; }
+.dl-f1 { top: 10px; width: 30px; height: 19px; opacity: 0.62; animation: rapLeafDriftFront 13.5s linear -3.4s infinite; }
+.dl-f2 { top: auto; bottom: 10px; width: 34px; height: 21px; opacity: 0.58; animation: rapLeafDriftFront 15.5s linear -10.8s infinite; }
+.dl-foot-1 { top: 18%; width: 26px; height: 16px; opacity: 0.44; animation: rapLeafDriftA 18s linear -4.2s infinite; }
+.dl-foot-2 { top: 62%; width: 22px; height: 14px; opacity: 0.34; animation: rapLeafDriftB 21s linear -12.6s infinite; }
+
+@keyframes rapLeafDriftA {
+  0%   { transform: translate3d(-12vw, 0px, 0) rotate(-18deg) scaleY(0.95); }
+  24%  { transform: translate3d(20vw, 24px, 0) rotate(14deg) scaleY(0.52); }
+  50%  { transform: translate3d(52vw, -12px, 0) rotate(-12deg) scaleY(0.96); }
+  76%  { transform: translate3d(84vw, 36px, 0) rotate(24deg) scaleY(0.48); }
+  100% { transform: translate3d(112vw, 68px, 0) rotate(-8deg) scaleY(0.90); }
+}
+
+@keyframes rapLeafDriftB {
+  0%   { transform: translate3d(-12vw, 18px, 0) rotate(16deg) scaleY(0.86); }
+  28%  { transform: translate3d(22vw, -16px, 0) rotate(-20deg) scaleY(0.48); }
+  56%  { transform: translate3d(58vw, 28px, 0) rotate(18deg) scaleY(0.92); }
+  82%  { transform: translate3d(88vw, 4px, 0) rotate(-14deg) scaleY(0.56); }
+  100% { transform: translate3d(112vw, 42px, 0) rotate(12deg) scaleY(0.88); }
+}
+
+@keyframes rapLeafDriftFront {
+  0%   { transform: translate3d(-14vw, 0px, 0) rotate(-18deg) scaleY(1); }
+  25%  { transform: translate3d(18vw, 7px, 0) rotate(10deg) scaleY(0.58); }
+  52%  { transform: translate3d(50vw, -4px, 0) rotate(-12deg) scaleY(0.94); }
+  78%  { transform: translate3d(82vw, 6px, 0) rotate(18deg) scaleY(0.52); }
+  100% { transform: translate3d(114vw, -2px, 0) rotate(-8deg) scaleY(0.92); }
+}
+
+.harvest-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: #E5B75B;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: rapMoteFloat 9s ease-in-out infinite;
+}
+
+.hm-1 { left: 8%; top: 72%; width: 4px; height: 4px; animation-duration: 8.4s; animation-delay: -1.2s; }
+.hm-2 { left: 19%; top: 38%; width: 3px; height: 3px; animation-duration: 10.2s; animation-delay: -4.1s; }
+.hm-3 { left: 32%; top: 82%; width: 3px; height: 3px; animation-duration: 9.6s; animation-delay: -6.3s; }
+.hm-4 { left: 45%; top: 24%; width: 4px; height: 4px; animation-duration: 11.4s; animation-delay: -2.8s; }
+.hm-5 { left: 54%; top: 74%; width: 5px; height: 5px; animation-duration: 8.8s; animation-delay: -5.5s; }
+.hm-6 { left: 66%; top: 18%; width: 3px; height: 3px; animation-duration: 10.8s; animation-delay: -7.1s; }
+.hm-7 { left: 78%; top: 84%; width: 4px; height: 4px; animation-duration: 7.9s; animation-delay: -3.2s; }
+.hm-8 { left: 88%; top: 34%; width: 5px; height: 5px; animation-duration: 11.8s; animation-delay: -8.6s; }
+.hm-9 { left: 93%; top: 68%; width: 3px; height: 3px; animation-duration: 9.1s; animation-delay: -1.9s; }
+.hm-10 { left: 41%; top: 60%; width: 3px; height: 3px; animation-duration: 12s; animation-delay: -9.8s; }
+.hm-f1 { left: 14%; top: 70%; width: 4px; height: 4px; animation-duration: 9.5s; animation-delay: -2.1s; }
+.hm-f2 { left: 38%; top: 78%; width: 3px; height: 3px; animation-duration: 11s; animation-delay: -5.4s; }
+.hm-f3 { left: 61%; top: 68%; width: 4px; height: 4px; animation-duration: 8.8s; animation-delay: -3.7s; }
+.hm-f4 { left: 79%; top: 76%; width: 3px; height: 3px; animation-duration: 10.4s; animation-delay: -7.6s; }
+.hm-f5 { left: 91%; top: 60%; width: 4px; height: 4px; animation-duration: 9.2s; animation-delay: -4.8s; }
+.footer-breeze .harvest-mote { opacity: 0.4; }
+
+@keyframes rapMoteFloat {
+  0%   { transform: translate3d(0px, 24px, 0) scale(0.75); opacity: 0; }
+  24%  { opacity: 0.56; }
+  62%  { opacity: 0.38; }
+  100% { transform: translate3d(48px, -68px, 0) scale(1.1); opacity: 0; }
+}
+
+.field-stalks {
+  position: absolute;
+  bottom: -4px;
+  pointer-events: none;
+  overflow: visible;
+  transform-origin: 50% 100%;
+  will-change: transform;
+}
+
+.fs-left {
+  left: 6px;
+  width: 82px;
+  height: 114px;
+  opacity: 0.24;
+  animation: rapWheatSway 5.4s ease-in-out -1.1s infinite;
+}
+
+.fs-right {
+  right: 6px;
+  width: 88px;
+  height: 122px;
+  opacity: 0.26;
+  animation: rapWheatSwayAlt 6.2s ease-in-out -2.8s infinite;
+}
+
+@media (min-width: 640px) {
+  .fs-left { left: 12px; width: 112px; height: 156px; opacity: 0.36; }
+  .fs-right { right: 12px; width: 124px; height: 170px; opacity: 0.38; }
+}
+
+@keyframes rapWheatSway {
+  0%, 100% { transform: rotate(-3.5deg); }
+  50%      { transform: rotate(4.2deg); }
+}
+
+@keyframes rapWheatSwayAlt {
+  0%, 100% { transform: rotate(3.8deg); }
+  50%      { transform: rotate(-3.6deg); }
+}
+
+/* Reduced-motion-only one-tap override pill (hidden unless Reduce Motion is on) */
+.rm-override-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(212, 162, 76, 0.55);
+  background: var(--slate-elev);
+  color: var(--gold);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease), border-color 160ms var(--ease);
+}
+
+.rm-override-btn:hover {
+  background: #30373B;
+  border-color: var(--gold);
+}
+
+/* Daylight Cotton Ivory Botanical Atmosphere — sits strictly behind #FCFBF8 cards */
+.ivory-contours {
+  position: absolute;
+  inset: -16px 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  transform: translate3d(0, var(--ivory-drift, 0px), 0);
+  will-change: transform;
+}
+
+.ivory-contours svg {
+  position: absolute;
+  right: -40px;
+  top: -10px;
+  width: min(760px, 120%);
+  height: auto;
+  opacity: 0.55;
+  display: block;
+}
+
+.ivory-contours-dealer svg {
+  right: auto;
+  left: -50px;
+  top: 8px;
+  width: min(680px, 115%);
+  opacity: 0.48;
+}
+
+.breeze-light .drift-leaf {
+  filter: drop-shadow(0 3px 6px rgba(47, 99, 39, 0.12));
+}
+
+.dl-l1 { top: 8%; width: 28px; height: 18px; opacity: 0.34; animation: rapLeafDriftA 18s linear -2.4s infinite; }
+.dl-l2 { top: 30%; width: 24px; height: 15px; opacity: 0.26; animation: rapLeafDriftB 22s linear -8.6s infinite; }
+.dl-l3 { top: 58%; width: 32px; height: 20px; opacity: 0.30; animation: rapLeafDriftA 19.5s linear -13.2s infinite; }
+.dl-l4 { top: 86%; width: 26px; height: 16px; opacity: 0.32; animation: rapLeafDriftB 20.5s linear -17.1s infinite; }
+.dl-d1 { top: 14%; width: 28px; height: 18px; opacity: 0.32; animation: rapLeafDriftB 19s linear -3.8s infinite; }
+.dl-d2 { top: 48%; width: 22px; height: 14px; opacity: 0.24; animation: rapLeafDriftA 22.5s linear -11.4s infinite; }
+.dl-d3 { top: 82%; width: 30px; height: 19px; opacity: 0.34; animation: rapLeafDriftB 17.5s linear -14.6s infinite; }
+
+.mote-light {
+  background: #9E6E1E;
+  animation: rapMoteFloatLight 10.5s ease-in-out infinite;
+}
+
+.hm-l1 { left: 10%; top: 16%; width: 4px; height: 4px; animation-duration: 9.6s; animation-delay: -1.4s; }
+.hm-l2 { left: 32%; top: 10%; width: 3px; height: 3px; animation-duration: 11.2s; animation-delay: -4.6s; }
+.hm-l3 { left: 62%; top: 14%; width: 4px; height: 4px; animation-duration: 10.1s; animation-delay: -6.8s; }
+.hm-l4 { left: 86%; top: 22%; width: 3px; height: 3px; animation-duration: 12.0s; animation-delay: -2.5s; }
+.hm-l5 { left: 16%; top: 68%; width: 4px; height: 4px; animation-duration: 9.8s; animation-delay: -7.9s; }
+.hm-l6 { left: 91%; top: 76%; width: 3px; height: 3px; animation-duration: 11.4s; animation-delay: -3.7s; }
+.hm-d1 { left: 12%; top: 26%; width: 3px; height: 3px; animation-duration: 10.4s; animation-delay: -2.2s; }
+.hm-d2 { left: 46%; top: 18%; width: 4px; height: 4px; animation-duration: 11.6s; animation-delay: -5.9s; }
+.hm-d3 { left: 78%; top: 28%; width: 3px; height: 3px; animation-duration: 9.4s; animation-delay: -8.1s; }
+.hm-d4 { left: 89%; top: 82%; width: 4px; height: 4px; animation-duration: 10.8s; animation-delay: -4.0s; }
+
+@keyframes rapMoteFloatLight {
+  0%   { transform: translate3d(0px, 20px, 0) scale(0.75); opacity: 0; }
+  26%  { opacity: 0.34; }
+  64%  { opacity: 0.22; }
+  100% { transform: translate3d(40px, -58px, 0) scale(1.08); opacity: 0; }
+}
+
+.fs-cat-tr {
+  top: 12px;
+  bottom: auto;
+  right: 6px;
+  width: 78px;
+  height: 108px;
+  opacity: 0.16;
+  transform-origin: 60% 10%;
+  animation: rapWheatSwayAlt 6.4s ease-in-out -1.8s infinite;
+}
+
+.fs-dealer-bl {
+  left: 6px;
+  bottom: -4px;
+  width: 78px;
+  height: 108px;
+  opacity: 0.16;
+  animation: rapWheatSway 5.8s ease-in-out -1.4s infinite;
+}
+
+.fs-dealer-br {
+  right: 6px;
+  bottom: -4px;
+  width: 78px;
+  height: 108px;
+  opacity: 0.16;
+  animation: rapWheatSwayAlt 6.6s ease-in-out -3.2s infinite;
+}
+
+@media (min-width: 640px) {
+  .fs-cat-tr { top: 18px; right: 20px; width: 136px; height: 184px; opacity: 0.26; }
+  .fs-dealer-bl { left: 16px; width: 132px; height: 178px; opacity: 0.24; }
+  .fs-dealer-br { right: 16px; width: 136px; height: 184px; opacity: 0.28; }
+}
+
+.dealer-horizon-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent 0%, rgba(158, 110, 30, 0.42) 28%, rgba(47, 99, 39, 0.42) 72%, transparent 100%);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 700ms var(--ease);
+}
+
+.dealer-section.is-inview .dealer-horizon-bar {
+  transform: scaleX(1);
+}
+
+.hero-media-parallax {
+  width: 100%;
+  height: 100%;
+  transform: translate3d(0, 0, 0) scale(1.06);
+  will-change: transform;
+}
+
+.hero-sun-sheen {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  background: linear-gradient(
+    116deg,
+    transparent 24%,
+    rgba(248, 232, 188, 0.16) 47%,
+    rgba(212, 162, 76, 0.08) 55%,
+    transparent 76%
+  );
+  mix-blend-mode: soft-light;
+  animation: rapSunDrift 9s ease-in-out infinite alternate;
+}
+
+@keyframes rapSunDrift {
+  from { transform: translate3d(-6%, -2%, 0); opacity: 0.72; }
+  to { transform: translate3d(7%, 2%, 0); opacity: 1; }
+}
 
 .hero-editorial-svg {
-    --hero-cycle: 10s;
-    --hero-delay: -4.2s;
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
+  --hero-cycle: 10s;
+  --hero-delay: -4.2s;
+  display: block;
+  width: 100%;
+  height: 100%;
+  animation: rapPhotoSettle 520ms var(--ease) 90ms backwards;
+}
 
 .hero-editorial-svg .anim-origin { transform-origin: 0 0; }
 
@@ -155,60 +464,77 @@
 
 .ed-mote-b { animation: harvestMoteB var(--hero-cycle) ease-in-out var(--hero-delay) infinite; }
 
-.ed-cell {
-    padding: 12px 12px;
-    border-right: 1px solid var(--slate-line);
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-  }
+/* Hero Entrance Animations */
+@keyframes rapRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-.ed-cell:last-child { border-right: 0; }
+@keyframes rapPhotoSettle {
+  from { opacity: 0.92; transform: scale(1.035); }
+  to { opacity: 1; transform: scale(1); }
+}
 
-.ed-k {
-    font-family: var(--mono);
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--gold);
-    font-variant-numeric: tabular-nums;
-  }
+@keyframes rapMetaReveal {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
 
-.ed-v {
-    font-size: 12px;
-    color: var(--dark-sec);
-    line-height: 1.3;
-  }
-
-.ed-cell { padding: 9px 10px; }
+.hero-copy .hero-eyebrow { animation: rapRise 380ms var(--ease) 0ms both; }
+.hero-copy .hero-title { animation: rapRise 380ms var(--ease) 45ms both; }
+.hero-copy .hero-desc { animation: rapRise 380ms var(--ease) 90ms both; }
+.hero-copy .hero-ctas { animation: rapRise 380ms var(--ease) 135ms both; }
+.hero-caption-strip { animation: rapMetaReveal 360ms var(--ease) 220ms both; }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-editorial-svg,
-  .ed-sun-rise,
-  .ed-sun-halo,
-  .ed-sky-warm,
-  .ed-arm,
-  .ed-mist-1,
-  .ed-mist-2,
-  .ed-drop,
-  .ed-crop-w1,
-  .ed-crop-w2,
-  .ed-crop-w3,
-  .ed-sway-a,
-  .ed-sway-b,
-  .ed-bird-1,
-  .ed-bird-2,
-  .ed-mote-a,
-  .ed-mote-b { animation: none !important; }
+  :root:not([data-motion="force"]) .hero-copy .hero-eyebrow,
+  :root:not([data-motion="force"]) .hero-copy .hero-title,
+  :root:not([data-motion="force"]) .hero-copy .hero-desc,
+  :root:not([data-motion="force"]) .hero-copy .hero-ctas,
+  :root:not([data-motion="force"]) .hero-editorial-svg,
+  :root:not([data-motion="force"]) .hero-caption-strip { animation: none; }
 
-  .ed-crop-w1,
-  .ed-crop-w2,
-  .ed-crop-w3 { transform: scaleY(1); }
+  :root:not([data-motion="force"]) .ed-sun-rise,
+  :root:not([data-motion="force"]) .ed-sun-halo,
+  :root:not([data-motion="force"]) .ed-sky-warm,
+  :root:not([data-motion="force"]) .ed-arm,
+  :root:not([data-motion="force"]) .ed-mist-1,
+  :root:not([data-motion="force"]) .ed-mist-2,
+  :root:not([data-motion="force"]) .ed-drop,
+  :root:not([data-motion="force"]) .ed-crop-w1,
+  :root:not([data-motion="force"]) .ed-crop-w2,
+  :root:not([data-motion="force"]) .ed-crop-w3,
+  :root:not([data-motion="force"]) .ed-sway-a,
+  :root:not([data-motion="force"]) .ed-sway-b,
+  :root:not([data-motion="force"]) .ed-bird-1,
+  :root:not([data-motion="force"]) .ed-bird-2,
+  :root:not([data-motion="force"]) .ed-mote-a,
+  :root:not([data-motion="force"]) .ed-mote-b { animation: none !important; }
 
-  .ed-sky-warm { opacity: 0.72; }
+  :root:not([data-motion="force"]) .ed-crop-w1,
+  :root:not([data-motion="force"]) .ed-crop-w2,
+  :root:not([data-motion="force"]) .ed-crop-w3 { transform: scaleY(1); }
 
-  .ed-sun-rise { transform: translate3d(0, -10px, 0) scale(1.04); }
+  :root:not([data-motion="force"]) .ed-sky-warm { opacity: 0.72; }
 
-  .ed-mist-1,
-  .ed-mist-2,
-  .ed-drop { opacity: 0; }
+  :root:not([data-motion="force"]) .ed-sun-rise { transform: translate3d(0, -10px, 0) scale(1.04); }
+
+  :root:not([data-motion="force"]) .ed-mist-1,
+  :root:not([data-motion="force"]) .ed-mist-2,
+  :root:not([data-motion="force"]) .ed-drop { opacity: 0; }
+
+  :root:not([data-motion="force"]) .scroll-progress,
+  :root:not([data-motion="force"]) .breeze-layer,
+  :root:not([data-motion="force"]) .hero-sun-sheen { display: none; }
+
+  :root:not([data-motion="force"]) .hero-media-parallax { transform: none !important; }
+
+  :root:not([data-motion="force"]) .ivory-contours { transform: none !important; }
+
+  :root:not([data-motion="force"]) .dealer-horizon-bar {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  :root:not([data-motion="force"]) .rm-override-btn { display: inline-flex; }
 }

@@ -250,6 +250,8 @@ body {
 }
 
 .rap-hero {
+  position: relative;
+  overflow: hidden;
   background: var(--slate-deep);
   border-bottom: 1px solid var(--slate-line);
   color: var(--dark-ink);
@@ -257,6 +259,8 @@ body {
 }
 
 .rap-hero-inner {
+  position: relative;
+  z-index: 2;
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
@@ -353,6 +357,7 @@ html[lang="hi"] .sec-title {
 }
 
 .hero-svg-wrap {
+  position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
@@ -393,6 +398,16 @@ html[lang="hi"] .sec-title {
   display: block;
   color: var(--dark-sec);
   font-size: 12px;
+}
+
+.catalog-section {
+  position: relative;
+  overflow: hidden;
+}
+
+.catalog-section > .rap-section {
+  position: relative;
+  z-index: 2;
 }
 
 .rap-section {
@@ -920,7 +935,14 @@ html[lang="hi"] .sec-title {
 }
 
 .dealer-section {
+  position: relative;
+  overflow: hidden;
   border-top: 1px solid var(--warm-line);
+}
+
+.dealer-section > .rap-section {
+  position: relative;
+  z-index: 2;
 }
 
 .dealer-split {
@@ -1028,6 +1050,8 @@ html[lang="hi"] .sec-title {
 }
 
 .rap-footer {
+  position: relative;
+  overflow: hidden;
   background: var(--slate-deep);
   color: var(--dark-ink);
   padding: 40px 20px 88px;
@@ -1035,6 +1059,8 @@ html[lang="hi"] .sec-title {
 }
 
 .footer-inner {
+  position: relative;
+  z-index: 2;
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -1523,13 +1549,13 @@ html[lang="hi"] .sec-title {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html:not([data-motion="force"]) {
     scroll-behavior: auto;
   }
-  .hero-editorial-svg *,
-  .drawer-panel,
-  .drawer-backdrop,
-  .lang-thumb {
+  :root:not([data-motion="force"]) .hero-editorial-svg *,
+  :root:not([data-motion="force"]) .drawer-panel,
+  :root:not([data-motion="force"]) .drawer-backdrop,
+  :root:not([data-motion="force"]) .lang-thumb {
     animation: none !important;
     transition: none !important;
   }
