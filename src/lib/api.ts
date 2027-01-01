@@ -51,7 +51,7 @@ export const IS_STATIC_PREVIEW =
 
 export const DEFAULT_SEED_PHOTO_URL = IS_STATIC_PREVIEW
   ? PREVIEW_DEFAULT_PHOTO_URL
-  : "/uploads/products/seed-rhizoplus.jpg";
+  : "/uploads/products/prod-mycorrhiza.jpg";
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${API_BASE}${path}`, {

@@ -24,7 +24,9 @@ export type CropTag =
   | "CROP_TAG_SOYBEAN"
   | "CROP_TAG_WHEAT"
   | "CROP_TAG_CHANA"
-  | "CROP_TAG_COTTON";
+  | "CROP_TAG_COTTON"
+  | "CROP_TAG_MOONG"
+  | "CROP_TAG_CHILLI";
 
 export type QuoteStatus =
   | "QUOTE_STATUS_NEW"

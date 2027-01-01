@@ -681,6 +681,9 @@ export function WholesalePortal() {
                 </button>
                 {CATEGORIES.map((c) => {
                   const count = products.filter((p) => p.category === c.key).length;
+                  if (count === 0 && category !== c.key) {
+                    return null;
+                  }
                   return (
                     <button
                       type="button"

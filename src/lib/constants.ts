@@ -18,6 +18,8 @@ export const CROPS: { key: CropTag; en: string; hi: string }[] = [
   { key: "CROP_TAG_WHEAT", en: "Wheat", hi: "गेहूँ" },
   { key: "CROP_TAG_CHANA", en: "Chana", hi: "चना" },
   { key: "CROP_TAG_COTTON", en: "Cotton", hi: "कपास" },
+  { key: "CROP_TAG_MOONG", en: "Moong", hi: "मूंग" },
+  { key: "CROP_TAG_CHILLI", en: "Chilli", hi: "मिर्च" },
 ];
 
 export const MP_DISTRICTS: [string, string][] = [
