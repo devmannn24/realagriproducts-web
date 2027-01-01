@@ -305,7 +305,7 @@ export function WholesalePortal() {
     document.documentElement.dataset.motion = "force";
     syncAmbientRef.current();
     const targets = document.querySelectorAll<HTMLElement>(
-      ".hero-copy .hero-eyebrow, .hero-copy .hero-title, .hero-copy .hero-desc, .hero-copy .hero-ctas, .hero-caption-strip"
+      ".hero-copy .hero-eyebrow, .hero-copy .hero-title, .hero-copy .hero-product-lines, .hero-copy .hero-desc, .hero-copy .hero-ctas, .hero-caption-strip"
     );
     targets.forEach((el) => {
       el.style.animation = "none";
@@ -397,7 +397,7 @@ export function WholesalePortal() {
   }, 0);
 
   const directWaUrl = `https://wa.me/${settings.whatsappNumber.replace(/\D/g, "")}?text=${encodeURIComponent(
-    "Hello RealAgriProducts, I would like to request wholesale agro rates."
+    "Hello Real Agri Solutions, I would like to request wholesale agro rates."
   )}`;
   const telUrl = `tel:${settings.callNumber.replace(/\s+/g, "")}`;
 
@@ -504,7 +504,7 @@ export function WholesalePortal() {
       });
       setDResult(res);
     } catch (err) {
-      setDError(err instanceof ApiClientError ? err.message : "Unable to submit distributor inquiry.");
+      setDError(err instanceof ApiClientError ? err.message : "Unable to submit wholesale inquiry.");
     } finally {
       setDSubmitting(false);
     }
@@ -546,7 +546,7 @@ export function WholesalePortal() {
               <span className="rap-brand-main">{lang === "hi" ? "रियलएग्री" : "RealAgri"}</span>
               <span className="rap-brand-sub">
                 <span className="rap-brand-dash" aria-hidden="true" />
-                <span>{lang === "hi" ? "प्रोडक्ट्स" : "Products"}</span>
+                <span>{lang === "hi" ? "सॉल्यूशंस" : "Solutions"}</span>
               </span>
             </span>
           </a>
@@ -615,6 +615,7 @@ export function WholesalePortal() {
             <div className="hero-copy">
               <p className="hero-eyebrow">{t("hero_eyebrow")}</p>
               <h1 className="hero-title">{t("hero_title")}</h1>
+              <p className="hero-product-lines">{t("hero_lines_bar")}</p>
               <p className="hero-desc">{t("hero_desc")}</p>
               <div className="hero-ctas">
                 <a href="#catalog-section" className="btn-gold">
@@ -637,7 +638,7 @@ export function WholesalePortal() {
             <figure className="hero-frame" style={{ margin: 0 }}>
               <div className="hero-svg-wrap">
                 <div className="hero-media-parallax" id="hero-media-parallax" ref={heroParallaxRef}>
-                  <HeroSceneSvg />
+                  <HeroSceneSvg lang={lang} />
                 </div>
                 <div className="hero-sun-sheen" aria-hidden="true" />
               </div>
@@ -1092,7 +1093,7 @@ export function WholesalePortal() {
                   <span className="rap-brand-main">{lang === "hi" ? "रियलएग्री" : "RealAgri"}</span>
                   <span className="rap-brand-sub">
                     <span className="rap-brand-dash" aria-hidden="true" />
-                    <span>{lang === "hi" ? "प्रोडक्ट्स" : "Products"}</span>
+                    <span>{lang === "hi" ? "सॉल्यूशंस" : "Solutions"}</span>
                   </span>
                 </span>
               </div>

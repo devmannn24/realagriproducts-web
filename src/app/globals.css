@@ -5,25 +5,25 @@
 @tailwind utilities;
 
 :root {
-  --slate-deep: #1E2225;
-  --slate-bar: #16191B;
-  --slate-elev: #272D30;
-  --slate-line: #3A4145;
-  --ivory: #F4EFE6;
-  --card: #FCFBF8;
-  --warm-line: #E0D8C8;
-  --gold: #D4A24C;
+  --slate-deep: #142B1D;
+  --slate-bar: #0F2116;
+  --slate-elev: #1D3B28;
+  --slate-line: #2F523B;
+  --ivory: #F6F3EB;
+  --card: #FDFCF9;
+  --warm-line: #DFD9CA;
+  --gold: #D8A84E;
   --gold-dark: #9E6E1E;
-  --leaf: #2F6327;
-  --leaf-bright: #3E7B32;
-  --ink: #1B2023;
-  --muted: #565E61;
+  --leaf: #276236;
+  --leaf-bright: #337A44;
+  --ink: #16241B;
+  --muted: #4F5E53;
   --wa: #1F8A4C;
   --wa-hover: #1A7641;
   --wa-bright: #5BD688;
   --dark-ink: #FCFBF8;
-  --dark-sec: #C9C4BA;
-  --dark-muted: #9A968C;
+  --dark-sec: #C9CFC6;
+  --dark-muted: #93A094;
   --danger: #9B2C2C;
   --danger-bg: #FDF2F2;
   --danger-line: #EBC8C8;
@@ -67,7 +67,7 @@ body {
   font-weight: 500;
   padding: 8px 16px;
   text-align: center;
-  border-bottom: 1px solid rgba(27, 32, 35, 0.14);
+  border-bottom: 1px solid rgba(22, 36, 27, 0.14);
 }
 
 .rap-nav {
@@ -137,7 +137,7 @@ body {
   width: 9px;
   height: 1.5px;
   border-radius: 1px;
-  background: #4D9440;
+  background: #49A353;
 }
 
 .rap-nav-links {
@@ -292,6 +292,24 @@ html[lang="hi"] .sec-title {
   line-height: 1.24;
 }
 
+.hero-product-lines {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: var(--slate-elev);
+  border: 1px solid var(--slate-line);
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  max-width: 560px;
+  overflow-wrap: break-word;
+}
+
+html[lang="hi"] .hero-product-lines {
+  line-height: 1.55;
+}
+
 .hero-desc {
   color: var(--dark-sec);
   font-size: 15px;
@@ -361,7 +379,7 @@ html[lang="hi"] .sec-title {
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background: #232A2E;
+  background: #112418;
 }
 
 .hero-editorial-svg {
@@ -681,7 +699,7 @@ html[lang="hi"] .sec-title {
   position: absolute;
   right: 8px;
   bottom: 8px;
-  background: rgba(22, 25, 27, 0.84);
+  background: rgba(15, 33, 22, 0.86);
   color: #FCFBF8;
   border: 1px solid rgba(252, 251, 248, 0.16);
   border-radius: 6px;
@@ -725,7 +743,7 @@ html[lang="hi"] .sec-title {
 }
 
 .status-dot.out {
-  background: #8B8E90;
+  background: #7F8C83;
 }
 
 .prod-title {
@@ -836,7 +854,7 @@ html[lang="hi"] .sec-title {
 }
 
 .dosage-row.hi {
-  background: rgba(47, 99, 39, 0.09);
+  background: rgba(39, 98, 54, 0.09);
   color: var(--leaf);
   font-weight: 500;
 }
@@ -913,7 +931,7 @@ html[lang="hi"] .sec-title {
   border: 1px solid var(--leaf);
   border-radius: 8px;
   overflow: hidden;
-  background: rgba(47, 99, 39, 0.06);
+  background: rgba(39, 98, 54, 0.06);
 }
 
 .stepper button {
@@ -979,7 +997,7 @@ html[lang="hi"] .sec-title {
 
 .privacy-box {
   margin-top: 12px;
-  background: rgba(224, 216, 200, 0.42);
+  background: rgba(223, 217, 202, 0.42);
   border-radius: 8px;
   padding: 12px 14px;
   font-size: 13px;
@@ -1142,7 +1160,7 @@ html[lang="hi"] .sec-title {
   position: fixed;
   inset: 0;
   z-index: 60;
-  background: rgba(22, 25, 27, 0.48);
+  background: rgba(15, 33, 22, 0.52);
   opacity: 0;
   pointer-events: none;
   transition: opacity 220ms var(--ease);
@@ -1173,7 +1191,7 @@ html[lang="hi"] .sec-title {
 .drawer-panel.open {
   transform: translateX(0);
   visibility: visible;
-  box-shadow: -12px 0 36px rgba(22, 25, 27, 0.16);
+  box-shadow: -12px 0 36px rgba(15, 33, 22, 0.18);
 }
 
 .drawer-head {
@@ -1375,7 +1393,7 @@ html[lang="hi"] .sec-title {
   font-size: 12px;
   font-weight: 500;
   color: var(--muted);
-  background: rgba(244, 239, 230, 0.65);
+  background: rgba(246, 243, 235, 0.68);
 }
 
 .pack-thumb {
@@ -1398,7 +1416,7 @@ html[lang="hi"] .sec-title {
 .role-badge {
   border: 1px solid var(--gold-dark);
   color: var(--gold-dark);
-  background: rgba(212, 162, 76, 0.14);
+  background: rgba(216, 168, 78, 0.14);
   border-radius: 999px;
   padding: 2px 8px;
   font-size: 11px;

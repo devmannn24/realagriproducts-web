@@ -5,6 +5,12 @@ export const CATEGORIES: { key: ProductCategory; en: string; hi: string; shortEn
   { key: "PRODUCT_CATEGORY_BIO_PESTICIDE", en: "Bio-Pesticides", hi: "जैव-कीटनाशक", shortEn: "Bio-Pesticides" },
   { key: "PRODUCT_CATEGORY_PESTICIDE", en: "Pesticides", hi: "कीटनाशक", shortEn: "Pesticides" },
   { key: "PRODUCT_CATEGORY_PGR", en: "PGR", hi: "पीजीआर", shortEn: "PGR" },
+  {
+    key: "PRODUCT_CATEGORY_WATER_SOLUBLE_FERTILIZER",
+    en: "Water-Soluble Fertilizers",
+    hi: "जल में घुलनशील उर्वरक",
+    shortEn: "Water-Soluble",
+  },
 ];
 
 export const CROPS: { key: CropTag; en: string; hi: string }[] = [

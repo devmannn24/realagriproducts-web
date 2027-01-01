@@ -1,6 +1,6 @@
-# RealAgriProducts Web (`realagriproducts-web`)
+# Real Agri Solutions Web (`realagriproducts-web`)
 
-Next.js 15 (App Router + TypeScript + Tailwind CSS) frontend for the RealAgriProducts 100% B2B wholesale agro-inputs catalog (`/`) and protected operations console (`/admin`).
+Next.js 15 (App Router + TypeScript + Tailwind CSS) frontend for the Real Agri Solutions 100% B2B wholesale agro-inputs catalog (`/`) covering 5 product lines (Bio-Fertilizers, Bio-Pesticides, Pesticides, PGR, and Water-Soluble Fertilizers) and protected operations console (`/admin`).
 
 ## Local Development
 ```bash

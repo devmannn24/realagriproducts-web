@@ -531,7 +531,7 @@ export function AdminConsole() {
       setActiveDealer(null);
       showToast(`${updated.refId} updated to ${DEALER_STATUS_LABELS[updated.status]}`);
     } catch (err) {
-      showToast(err instanceof Error ? err.message : "Could not update distributor record");
+      showToast(err instanceof Error ? err.message : "Could not update wholesale inquiry record");
     }
   }
 
@@ -568,7 +568,7 @@ export function AdminConsole() {
               <h1 style={{ fontFamily: "var(--font-serif)", fontSize: 22, fontWeight: 500, margin: 0, lineHeight: 1.05, letterSpacing: "-0.02em" }}>RealAgri</h1>
               <div style={{ display: "flex", alignItems: "center", gap: 6, marginTop: 2 }}>
                 <span style={{ display: "inline-block", width: 10, height: 1.5, background: "var(--leaf)", borderRadius: 1 }} aria-hidden="true" />
-                <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.05em", color: "var(--gold-dark)" }}>Products</span>
+                <span style={{ fontSize: 12, fontWeight: 600, letterSpacing: "0.05em", color: "var(--gold-dark)" }}>Solutions</span>
                 <span style={{ fontSize: 12, color: "var(--muted)" }}>· /admin</span>
               </div>
             </div>
@@ -651,8 +651,8 @@ export function AdminConsole() {
             <div>
               <div style={{ fontFamily: "var(--font-serif)", fontSize: 18, fontWeight: 500, lineHeight: 1.05, letterSpacing: "-0.02em" }}>RealAgri</div>
               <div style={{ display: "flex", alignItems: "center", gap: 5, marginTop: 2 }}>
-                <span style={{ display: "inline-block", width: 9, height: 1.5, background: "#4D9440", borderRadius: 1 }} aria-hidden="true" />
-                <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.05em", color: "var(--gold)" }}>Products</span>
+                <span style={{ display: "inline-block", width: 9, height: 1.5, background: "#49A353", borderRadius: 1 }} aria-hidden="true" />
+                <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.05em", color: "var(--gold)" }}>Solutions</span>
                 <span style={{ fontFamily: "var(--font-mono)", fontSize: 10.5, color: "var(--dark-muted)" }}>· /admin</span>
               </div>
             </div>
@@ -684,7 +684,7 @@ export function AdminConsole() {
             onClick={() => { setTab("dealers"); setSidebarOpen(false); }}
           >
             <UsersIcon className="w-4 h-4" />
-            <span>Dealer applications</span>
+            <span>Wholesale inquiries</span>
             <span className="adm-sb-cnt">{newDealersCount}</span>
           </button>
           <button
@@ -729,7 +729,7 @@ export function AdminConsole() {
                 : tab === "quotes"
                   ? "Bulk quotes"
                   : tab === "dealers"
-                    ? "Dealer applications"
+                    ? "Wholesale inquiries"
                     : "Business settings"}
             </h1>
             <span className="role-badge">{isAdmin ? "ADMIN" : "STAFF"}</span>
@@ -783,7 +783,7 @@ export function AdminConsole() {
               <div className="kpi-sub">{totalQuoteCases} cases · {quotes.length} total</div>
             </div>
             <div className="kpi-card">
-              <div className="kpi-label">Dealer applications</div>
+              <div className="kpi-label">Wholesale inquiries</div>
               <div className="kpi-val">{newDealersCount}</div>
               <div className="kpi-sub">{dealers.length} total inquiries</div>
             </div>
@@ -1010,7 +1010,7 @@ export function AdminConsole() {
                   {filteredDealers.length === 0 ? (
                     <tr>
                       <td colSpan={6} style={{ color: "var(--muted)", textAlign: "center", padding: 28 }}>
-                        No distributor inquiries recorded yet
+                        No wholesale inquiries recorded yet
                       </td>
                     </tr>
                   ) : (
@@ -1407,7 +1407,7 @@ export function AdminConsole() {
 
       {/* Dealer Detail Drawer */}
       <div className={`drawer-backdrop ${activeDealer ? "open" : ""}`} onClick={() => setActiveDealer(null)} aria-hidden="true" />
-      <aside className={`drawer-panel ${activeDealer ? "open" : ""}`} aria-label="Dealer inquiry details">
+      <aside className={`drawer-panel ${activeDealer ? "open" : ""}`} aria-label="Wholesale inquiry details">
         {activeDealer && (
           <>
             <div className="drawer-head">
@@ -1432,7 +1432,7 @@ export function AdminConsole() {
                 <input id="dd-phone" className="rap-input tabular" value={activeDealer.whatsappPhone} readOnly />
               </div>
               <div className="field">
-                <label>Onboarding status</label>
+                <label>Inquiry status</label>
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                   {(Object.keys(DEALER_STATUS_LABELS) as DealerStatus[]).map((st) => (
                     <button key={st} type="button" data-dwf={st} className={`cat-pill ${ddStatus === st ? "active" : ""}`} onClick={() => setDdStatus(st)}>

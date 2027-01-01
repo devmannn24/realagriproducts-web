@@ -96,10 +96,10 @@ function FieldStalksTopRight({ className }: { className: string }) {
         stroke="#9E6E1E"
         strokeWidth="1.3"
       />
-      <path d="M52 0C54 34 62 66 72 98" stroke="#2F6327" strokeWidth="1.4" />
+      <path d="M52 0C54 34 62 66 72 98" stroke="#276236" strokeWidth="1.4" />
       <path
-        d="M58 42c8 1 14 7 13 15-8-1-13-7-13-15Zm5 22c-8 3-11 9-9 16 7-2 10-9 9-16Zm9 34c5 8 3 17-4 21-4-7-3-16 4-21Z"
-        stroke="#2F6327"
+        d="M58 42c8 1 14 7 13 15-8-1-14-8-13-15Zm5 22c-8 3-11 9-9 16 7-2 10-9 9-16Zm9 34c5 8 3 17-4 21-4-7-3-16 4-21Z"
+        stroke="#276236"
         strokeWidth="1.25"
       />
     </svg>
@@ -113,11 +113,11 @@ interface BreezeContainerProps {
 export function HeroBreezeBack({ containerRef }: BreezeContainerProps) {
   return (
     <div className="breeze-layer breeze-back" id="hero-breeze-back" ref={containerRef} aria-hidden="true">
-      <DriftLeaf className="drift-leaf dl-1" fill="#5EA853" veinStroke="rgba(252,251,248,0.5)" />
-      <DriftLeaf className="drift-leaf dl-2" fill="#E5B75B" veinStroke="rgba(252,251,248,0.48)" />
-      <DriftLeaf className="drift-leaf dl-3" fill="#7EC472" veinStroke="rgba(252,251,248,0.5)" />
-      <DriftLeaf className="drift-leaf dl-4" fill="#5EA853" veinStroke="rgba(252,251,248,0.48)" />
-      <DriftLeaf className="drift-leaf dl-5" fill="#E5B75B" veinStroke="rgba(252,251,248,0.5)" />
+      <DriftLeaf className="drift-leaf dl-1" fill="#49A353" veinStroke="rgba(252,251,248,0.5)" />
+      <DriftLeaf className="drift-leaf dl-2" fill="#EBC46D" veinStroke="rgba(252,251,248,0.48)" />
+      <DriftLeaf className="drift-leaf dl-3" fill="#65B869" veinStroke="rgba(252,251,248,0.5)" />
+      <DriftLeaf className="drift-leaf dl-4" fill="#49A353" veinStroke="rgba(252,251,248,0.48)" />
+      <DriftLeaf className="drift-leaf dl-5" fill="#EBC46D" veinStroke="rgba(252,251,248,0.5)" />
       <span className="harvest-mote hm-1" />
       <span className="harvest-mote hm-2" />
       <span className="harvest-mote hm-3" />
@@ -128,8 +128,8 @@ export function HeroBreezeBack({ containerRef }: BreezeContainerProps) {
       <span className="harvest-mote hm-8" />
       <span className="harvest-mote hm-9" />
       <span className="harvest-mote hm-10" />
-      <FieldStalksLeft className="field-stalks fs-left" goldStroke="#D4A24C" leafStroke="#66B859" />
-      <FieldStalksRight className="field-stalks fs-right" goldStroke="#D4A24C" leafStroke="#66B859" />
+      <FieldStalksLeft className="field-stalks fs-left" goldStroke="#D8A84E" leafStroke="#49A353" />
+      <FieldStalksRight className="field-stalks fs-right" goldStroke="#D8A84E" leafStroke="#49A353" />
     </div>
   );
 }
@@ -137,8 +137,8 @@ export function HeroBreezeBack({ containerRef }: BreezeContainerProps) {
 export function HeroBreezeFront({ containerRef }: BreezeContainerProps) {
   return (
     <div className="breeze-layer breeze-front" id="hero-breeze-front" ref={containerRef} aria-hidden="true">
-      <DriftLeaf className="drift-leaf dl-f1" fill="#73B866" veinStroke="rgba(252,251,248,0.55)" />
-      <DriftLeaf className="drift-leaf dl-f2" fill="#E5B75B" veinStroke="rgba(252,251,248,0.55)" />
+      <DriftLeaf className="drift-leaf dl-f1" fill="#65B869" veinStroke="rgba(252,251,248,0.55)" />
+      <DriftLeaf className="drift-leaf dl-f2" fill="#EBC46D" veinStroke="rgba(252,251,248,0.55)" />
     </div>
   );
 }
@@ -148,16 +148,16 @@ export function CatalogAmbientBackdrop() {
     <>
       <div className="ivory-contours" aria-hidden="true">
         <svg viewBox="0 0 760 440" fill="none">
-          <path d="M120 -18C260 46 390 108 552 86C654 72 722 44 792 54" stroke="#D6CBB8" strokeWidth="1.25" />
+          <path d="M120 -18C260 46 390 108 552 86C654 72 722 44 792 54" stroke="#D9D2C1" strokeWidth="1.25" />
           <path d="M74 28C226 98 378 164 560 138C666 122 730 96 798 110" stroke="rgba(158, 110, 30, 0.22)" strokeWidth="1.1" />
-          <path d="M16 96C188 176 368 238 564 204C668 186 734 162 802 178" stroke="#D6CBB8" strokeWidth="1.15" />
+          <path d="M16 96C188 176 368 238 564 204C668 186 734 162 802 178" stroke="#D9D2C1" strokeWidth="1.15" />
           <path d="M-24 176C166 260 356 318 576 276C674 258 738 236 806 252" stroke="rgba(158, 110, 30, 0.18)" strokeWidth="1.05" />
         </svg>
       </div>
       <div className="breeze-layer breeze-back breeze-light" id="catalog-breeze" aria-hidden="true">
-        <DriftLeaf className="drift-leaf dl-l1" fill="#2F6327" veinStroke="rgba(252,251,248,0.62)" />
+        <DriftLeaf className="drift-leaf dl-l1" fill="#276236" veinStroke="rgba(252,251,248,0.62)" />
         <DriftLeaf className="drift-leaf dl-l2" fill="#9E6E1E" veinStroke="rgba(252,251,248,0.6)" />
-        <DriftLeaf className="drift-leaf dl-l3" fill="#3E7B32" veinStroke="rgba(252,251,248,0.6)" />
+        <DriftLeaf className="drift-leaf dl-l3" fill="#337A44" veinStroke="rgba(252,251,248,0.6)" />
         <DriftLeaf className="drift-leaf dl-l4" fill="#B8862D" veinStroke="rgba(252,251,248,0.62)" />
         <span className="harvest-mote mote-light hm-l1" />
         <span className="harvest-mote mote-light hm-l2" />
@@ -177,21 +177,21 @@ export function DealerAmbientBackdrop() {
       <div className="dealer-horizon-bar" aria-hidden="true" />
       <div className="ivory-contours ivory-contours-dealer" aria-hidden="true">
         <svg viewBox="0 0 680 380" fill="none">
-          <path d="M-30 58C124 12 284 44 434 114C540 162 612 184 708 164" stroke="#D6CBB8" strokeWidth="1.2" />
+          <path d="M-30 58C124 12 284 44 434 114C540 162 612 184 708 164" stroke="#D9D2C1" strokeWidth="1.2" />
           <path d="M-36 126C136 74 300 106 456 178C560 226 626 244 716 226" stroke="rgba(158, 110, 30, 0.24)" strokeWidth="1.05" />
-          <path d="M-42 204C144 150 318 182 478 250C574 292 634 306 720 292" stroke="#D6CBB8" strokeWidth="1.15" />
+          <path d="M-42 204C144 150 318 182 478 250C574 292 634 306 720 292" stroke="#D9D2C1" strokeWidth="1.15" />
         </svg>
       </div>
       <div className="breeze-layer breeze-back breeze-light" id="dealer-breeze" aria-hidden="true">
-        <DriftLeaf className="drift-leaf dl-d1" fill="#3E7B32" veinStroke="rgba(252,251,248,0.62)" />
+        <DriftLeaf className="drift-leaf dl-d1" fill="#337A44" veinStroke="rgba(252,251,248,0.62)" />
         <DriftLeaf className="drift-leaf dl-d2" fill="#9E6E1E" veinStroke="rgba(252,251,248,0.6)" />
-        <DriftLeaf className="drift-leaf dl-d3" fill="#2F6327" veinStroke="rgba(252,251,248,0.62)" />
+        <DriftLeaf className="drift-leaf dl-d3" fill="#276236" veinStroke="rgba(252,251,248,0.62)" />
         <span className="harvest-mote mote-light hm-d1" />
         <span className="harvest-mote mote-light hm-d2" />
         <span className="harvest-mote mote-light hm-d3" />
         <span className="harvest-mote mote-light hm-d4" />
-        <FieldStalksLeft className="field-stalks fs-dealer-bl" goldStroke="#9E6E1E" leafStroke="#2F6327" />
-        <FieldStalksRight className="field-stalks fs-dealer-br" goldStroke="#9E6E1E" leafStroke="#2F6327" />
+        <FieldStalksLeft className="field-stalks fs-dealer-bl" goldStroke="#9E6E1E" leafStroke="#276236" />
+        <FieldStalksRight className="field-stalks fs-dealer-br" goldStroke="#9E6E1E" leafStroke="#276236" />
       </div>
     </>
   );
@@ -200,8 +200,8 @@ export function DealerAmbientBackdrop() {
 export function FooterAmbientBackdrop() {
   return (
     <div className="breeze-layer breeze-back footer-breeze" id="footer-breeze" aria-hidden="true">
-      <DriftLeaf className="drift-leaf dl-foot-1" fill="#5EA853" veinStroke="rgba(252,251,248,0.48)" />
-      <DriftLeaf className="drift-leaf dl-foot-2" fill="#E5B75B" veinStroke="rgba(252,251,248,0.45)" />
+      <DriftLeaf className="drift-leaf dl-foot-1" fill="#49A353" veinStroke="rgba(252,251,248,0.48)" />
+      <DriftLeaf className="drift-leaf dl-foot-2" fill="#EBC46D" veinStroke="rgba(252,251,248,0.45)" />
       <span className="harvest-mote hm-f1" />
       <span className="harvest-mote hm-f2" />
       <span className="harvest-mote hm-f3" />

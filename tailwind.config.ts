@@ -5,24 +5,24 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        slateDeep: "#1E2225",
-        slateBar: "#16191B",
-        slateElev: "#272D30",
-        slateLine: "#3A4145",
-        cottonIvory: "#F4EFE6",
-        cardWhite: "#FCFBF8",
-        warmLine: "#E0D8C8",
+        slateDeep: "#142B1D",
+        slateBar: "#0F2116",
+        slateElev: "#1D3B28",
+        slateLine: "#2F523B",
+        cottonIvory: "#F6F3EB",
+        cardWhite: "#FDFCF9",
+        warmLine: "#DFD9CA",
         harvestGold: {
-          DEFAULT: "#D4A24C",
+          DEFAULT: "#D8A84E",
           dark: "#9E6E1E",
         },
         soybeanLeaf: {
-          DEFAULT: "#2F6327",
-          bright: "#3E7B32",
+          DEFAULT: "#276236",
+          bright: "#337A44",
         },
         ink: {
-          DEFAULT: "#1B2023",
-          muted: "#565E61",
+          DEFAULT: "#16241B",
+          muted: "#4F5E53",
         },
         whatsapp: {
           DEFAULT: "#1F8A4C",

@@ -20,8 +20,8 @@ import type {
 } from "./types";
 
 const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
-const STORAGE_KEY = "rap_static_preview_state_v1";
-const SESSION_KEY = "rap_static_preview_user_v1";
+const STORAGE_KEY = "ras_static_preview_state_v2";
+const SESSION_KEY = "ras_static_preview_user_v2";
 const SEED_UPDATED_AT = "2026-12-20T09:30:00Z";
 
 export const PREVIEW_DEFAULT_PHOTO_URL = `${BASE_PATH}/preview-products/seed-rhizoplus.jpg`;
@@ -109,7 +109,35 @@ const DEFAULT_SEED_PHOTOS: Record<string, { photoUrl: string; thumbUrl: string }
     photoUrl: previewPhotoUrl("seed-gibbagro.jpg"),
     thumbUrl: previewPhotoUrl("seed-gibbagro-thumb.jpg"),
   },
+  npk191919: {
+    photoUrl: previewPhotoUrl("seed-ksolub.jpg"),
+    thumbUrl: previewPhotoUrl("seed-ksolub-thumb.jpg"),
+  },
+  calnitrate: {
+    photoUrl: previewPhotoUrl("seed-rhizoplus.jpg"),
+    thumbUrl: previewPhotoUrl("seed-rhizoplus-thumb.jpg"),
+  },
 };
+
+function defaultMediaForCategory(category: ProductCategory): { photoUrl: string; thumbUrl: string } {
+  switch (category) {
+    case "PRODUCT_CATEGORY_BIO_FERTILIZER":
+      return DEFAULT_SEED_PHOTOS.rhizoplus;
+    case "PRODUCT_CATEGORY_BIO_PESTICIDE":
+      return DEFAULT_SEED_PHOTOS.azadineem;
+    case "PRODUCT_CATEGORY_PESTICIDE":
+      return DEFAULT_SEED_PHOTOS.lambdaforce;
+    case "PRODUCT_CATEGORY_PGR":
+      return DEFAULT_SEED_PHOTOS.aminoyield;
+    case "PRODUCT_CATEGORY_WATER_SOLUBLE_FERTILIZER":
+      return DEFAULT_SEED_PHOTOS.ksolub;
+    default:
+      return {
+        photoUrl: PREVIEW_DEFAULT_PHOTO_URL,
+        thumbUrl: previewPhotoUrl("seed-rhizoplus-thumb.jpg"),
+      };
+  }
+}
 
 function createSeedProducts(): AdminProductDTO[] {
   return [
@@ -489,6 +517,91 @@ function createSeedProducts(): AdminProductDTO[] {
         { crop: "CROP_TAG_CHANA", dosageEn: "200 ml / acre", dosageHi: "200 मि.ली. / एकड़" },
       ],
     },
+    {
+      id: "npk191919",
+      slug: "npk191919",
+      category: "PRODUCT_CATEGORY_WATER_SOLUBLE_FERTILIZER",
+      stockStatus: "STOCK_STATUS_IN_STOCK",
+      nameEn: "SolubleNPK 19:19:19",
+      nameHi: "सॉल्यूबल एनपीके 19:19:19",
+      activeEn: "NPK 19-19-19 100% water-soluble crystalline powder",
+      activeHi: "एनपीके 19-19-19 100% जल में घुलनशील पाउडर",
+      specText: "WSF Grade · 100% Water Soluble",
+      photoUrl: DEFAULT_SEED_PHOTOS.npk191919.photoUrl,
+      thumbUrl: DEFAULT_SEED_PHOTOS.npk191919.thumbUrl,
+      usingDefaultPhoto: true,
+      updatedAt: SEED_UPDATED_AT,
+      variants: [
+        {
+          variantCode: "1kg",
+          label: "1 kg Pouch",
+          shortLabel: "1kg",
+          packGeometry: "PACK_GEOMETRY_POUCH",
+          caseMoq: 20,
+          unitEn: "pcs / case",
+          unitHi: "पीस / केस",
+          internalRefPrice: { amount: "280.00", currency: "CURRENCY_INR" },
+        },
+        {
+          variantCode: "25kg",
+          label: "25 kg Bag",
+          shortLabel: "25kg",
+          packGeometry: "PACK_GEOMETRY_BAG",
+          caseMoq: 4,
+          unitEn: "bags / lot",
+          unitHi: "बैग / लॉट",
+          internalRefPrice: { amount: "6400.00", currency: "CURRENCY_INR" },
+        },
+      ],
+      dosages: [
+        { crop: "CROP_TAG_SOYBEAN", dosageEn: "1 kg / acre", dosageHi: "1 कि.ग्रा. / एकड़" },
+        { crop: "CROP_TAG_WHEAT", dosageEn: "1 kg / acre", dosageHi: "1 कि.ग्रा. / एकड़" },
+        { crop: "CROP_TAG_CHANA", dosageEn: "750 g / acre", dosageHi: "750 ग्रा. / एकड़" },
+        { crop: "CROP_TAG_COTTON", dosageEn: "1.5 kg / acre", dosageHi: "1.5 कि.ग्रा. / एकड़" },
+      ],
+    },
+    {
+      id: "calnitrate",
+      slug: "calnitrate",
+      category: "PRODUCT_CATEGORY_WATER_SOLUBLE_FERTILIZER",
+      stockStatus: "STOCK_STATUS_IN_STOCK",
+      nameEn: "CalNitro Soluble Ca-N",
+      nameHi: "कैलनाइट्रो घुलनशील कैल्शियम-नाइट्रेट",
+      activeEn: "Calcium Nitrate 15.5% N + 18.8% Ca water-soluble",
+      activeHi: "कैल्शियम नाइट्रेट 15.5% N + 18.8% Ca घुलनशील",
+      specText: "WSF Grade · Drip & Foliar Grade",
+      photoUrl: DEFAULT_SEED_PHOTOS.calnitrate.photoUrl,
+      thumbUrl: DEFAULT_SEED_PHOTOS.calnitrate.thumbUrl,
+      usingDefaultPhoto: true,
+      updatedAt: SEED_UPDATED_AT,
+      variants: [
+        {
+          variantCode: "1kg",
+          label: "1 kg Pouch",
+          shortLabel: "1kg",
+          packGeometry: "PACK_GEOMETRY_POUCH",
+          caseMoq: 20,
+          unitEn: "pcs / case",
+          unitHi: "पीस / केस",
+          internalRefPrice: { amount: "210.00", currency: "CURRENCY_INR" },
+        },
+        {
+          variantCode: "25kg",
+          label: "25 kg Bag",
+          shortLabel: "25kg",
+          packGeometry: "PACK_GEOMETRY_BAG",
+          caseMoq: 4,
+          unitEn: "bags / lot",
+          unitHi: "बैग / लॉट",
+          internalRefPrice: { amount: "4650.00", currency: "CURRENCY_INR" },
+        },
+      ],
+      dosages: [
+        { crop: "CROP_TAG_COTTON", dosageEn: "2 kg / acre", dosageHi: "2 कि.ग्रा. / एकड़" },
+        { crop: "CROP_TAG_SOYBEAN", dosageEn: "1 kg / acre", dosageHi: "1 कि.ग्रा. / एकड़" },
+        { crop: "CROP_TAG_WHEAT", dosageEn: "1.5 kg / acre", dosageHi: "1.5 कि.ग्रा. / एकड़" },
+      ],
+    },
   ];
 }
 
@@ -519,7 +632,7 @@ function buildQuoteDraft(
   totalUnits: number
 ): string {
   const lines = [
-    "RealAgriProducts Bulk Quote Request",
+    "Real Agri Solutions Bulk Quote Request",
     `Ref: ${refId}`,
     `Firm: ${firmName}`,
     `Contact: ${contactName}`,
@@ -549,13 +662,13 @@ function buildDealerDraft(
   location: string
 ): string {
   return [
-    "RealAgriProducts Distributor Inquiry",
+    "Real Agri Solutions Wholesale Inquiry",
     `Ref: ${refId}`,
     `Name: ${applicantName}`,
     `WhatsApp: ${whatsappPhone}`,
     `Location: ${location}`,
     "",
-    "Interested in distributorship / wholesale supply. Please reach out offline.",
+    "Interested in wholesale supply / inquiry. Please reach out offline.",
   ].join("\n");
 }
 
@@ -579,7 +692,7 @@ function createSeedQuotes(whatsappNumber: string): AdminQuoteDTO[] {
     },
   ];
   const draft1 = buildQuoteDraft(
-    "RAP-Q-2401",
+    "RAS-Q-2401",
     "Shree Malwa Krishi Kendra",
     "Ramesh Patidar",
     "9826100112",
@@ -602,7 +715,7 @@ function createSeedQuotes(whatsappNumber: string): AdminQuoteDTO[] {
     },
   ];
   const draft2 = buildQuoteDraft(
-    "RAP-Q-2402",
+    "RAS-Q-2402",
     "Narmada Agro Traders",
     "Mahesh Verma",
     "9893000224",
@@ -616,7 +729,7 @@ function createSeedQuotes(whatsappNumber: string): AdminQuoteDTO[] {
 
   return [
     {
-      refId: "RAP-Q-2401",
+      refId: "RAS-Q-2401",
       firmName: "Shree Malwa Krishi Kendra",
       contactName: "Ramesh Patidar",
       phone: "9826100112",
@@ -634,7 +747,7 @@ function createSeedQuotes(whatsappNumber: string): AdminQuoteDTO[] {
       updatedAt: "2026-12-27T08:15:00Z",
     },
     {
-      refId: "RAP-Q-2402",
+      refId: "RAS-Q-2402",
       firmName: "Narmada Agro Traders",
       contactName: "Mahesh Verma",
       phone: "9893000224",
@@ -655,31 +768,31 @@ function createSeedQuotes(whatsappNumber: string): AdminQuoteDTO[] {
 }
 
 function createSeedDealers(): AdminDealerApplicationDTO[] {
-  const draft1 = buildDealerDraft("RAP-D-1101", "Vikram Agro Center", "9826200331", "Mhow, Indore");
-  const draft2 = buildDealerDraft("RAP-D-1102", "Kisan Seva Kendra", "9425000442", "Ashta, Sehore");
+  const draft1 = buildDealerDraft("RAS-D-1101", "Vikram Agro Center", "9826200331", "Mhow, Indore");
+  const draft2 = buildDealerDraft("RAS-D-1102", "Kisan Seva Kendra", "9425000442", "Ashta, Sehore");
 
   return [
     {
-      refId: "RAP-D-1101",
+      refId: "RAS-D-1101",
       applicantName: "Vikram Agro Center",
       whatsappPhone: "9826200331",
       location: "Mhow, Indore",
       status: "DEALER_STATUS_NEW",
       internalNotes: "",
       whatsappDraft: draft1,
-      directWhatsappUrl: buildWhatsAppUrl("9826200331", "Hello Vikram Agro Center, following up on RealAgriProducts inquiry RAP-D-1101."),
+      directWhatsappUrl: buildWhatsAppUrl("9826200331", "Hello Vikram Agro Center, following up on Real Agri Solutions inquiry RAS-D-1101."),
       createdAt: "2026-12-27T10:05:00Z",
       updatedAt: "2026-12-27T10:05:00Z",
     },
     {
-      refId: "RAP-D-1102",
+      refId: "RAS-D-1102",
       applicantName: "Kisan Seva Kendra",
       whatsappPhone: "9425000442",
       location: "Ashta, Sehore",
       status: "DEALER_STATUS_CONTACTED",
       internalNotes: "Offline call completed for rabi season lots",
       whatsappDraft: draft2,
-      directWhatsappUrl: buildWhatsAppUrl("9425000442", "Hello Kisan Seva Kendra, following up on RealAgriProducts inquiry RAP-D-1102."),
+      directWhatsappUrl: buildWhatsAppUrl("9425000442", "Hello Kisan Seva Kendra, following up on Real Agri Solutions inquiry RAS-D-1102."),
       createdAt: "2026-12-25T15:20:00Z",
       updatedAt: "2026-12-26T09:00:00Z",
     },
@@ -900,7 +1013,7 @@ export async function previewSubmitQuote(body: {
     throw new ApiClientError("No valid formulations found in quote basket.", "VALIDATION_ERROR", "preview");
   }
 
-  const refId = `RAP-Q-${state.nextQuoteNum}`;
+  const refId = `RAS-Q-${state.nextQuoteNum}`;
   state.nextQuoteNum += 1;
   const now = new Date().toISOString();
   const draft = buildQuoteDraft(
@@ -972,7 +1085,7 @@ export async function previewSubmitDealerInquiry(body: {
     }
   }
 
-  const refId = `RAP-D-${state.nextDealerNum}`;
+  const refId = `RAS-D-${state.nextDealerNum}`;
   state.nextDealerNum += 1;
   const now = new Date().toISOString();
   const draft = buildDealerDraft(refId, body.applicantName, body.whatsappPhone, body.location);
@@ -988,7 +1101,7 @@ export async function previewSubmitDealerInquiry(body: {
     whatsappDraft: draft,
     directWhatsappUrl: buildWhatsAppUrl(
       body.whatsappPhone,
-      `Hello ${body.applicantName}, following up on RealAgriProducts inquiry ${refId}.`
+      `Hello ${body.applicantName}, following up on Real Agri Solutions inquiry ${refId}.`
     ),
     createdAt: now,
     updatedAt: now,
@@ -1014,7 +1127,7 @@ export async function previewLoginAdmin(username: string, password: string): Pro
     user = {
       userId: "preview-admin",
       username: "admin",
-      displayName: "RealAgri Admin",
+      displayName: "Real Agri Solutions Admin",
       role: "USER_ROLE_ADMIN",
     };
   } else if (u === "staff" && password === "staff123") {
@@ -1088,10 +1201,7 @@ export async function previewSaveAdminProduct(
   }
 
   const id = input.slug || `prod-${Date.now()}`;
-  const defaultMedia = DEFAULT_SEED_PHOTOS[id] || {
-    photoUrl: PREVIEW_DEFAULT_PHOTO_URL,
-    thumbUrl: previewPhotoUrl("seed-rhizoplus-thumb.jpg"),
-  };
+  const defaultMedia = DEFAULT_SEED_PHOTOS[id] || defaultMediaForCategory(input.category);
   const created: AdminProductDTO = {
     id,
     slug: input.slug,
@@ -1178,11 +1288,8 @@ export async function previewResetProductPhotoToDefault(productId: string): Prom
   if (idx === -1) {
     throw new ApiClientError("Product not found", "NOT_FOUND", "preview");
   }
-  const defaults = DEFAULT_SEED_PHOTOS[productId] || {
-    photoUrl: PREVIEW_DEFAULT_PHOTO_URL,
-    thumbUrl: previewPhotoUrl("seed-rhizoplus-thumb.jpg"),
-  };
   const current = state.products[idx];
+  const defaults = DEFAULT_SEED_PHOTOS[productId] || defaultMediaForCategory(current.category);
   const updated: AdminProductDTO = {
     ...current,
     photoUrl: defaults.photoUrl,
@@ -1275,7 +1382,7 @@ export async function previewUpdateAdminDealer(
   const state = loadState();
   const idx = state.dealers.findIndex((d) => d.refId === refId);
   if (idx === -1) {
-    throw new ApiClientError("Distributor inquiry not found", "NOT_FOUND", "preview");
+    throw new ApiClientError("Wholesale inquiry not found", "NOT_FOUND", "preview");
   }
   const updated: AdminDealerApplicationDTO = {
     ...state.dealers[idx],

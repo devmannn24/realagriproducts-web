@@ -8,10 +8,10 @@ interface BrandMarkProps extends IconProps {
 
 export function BrandMark({ className = "w-7 h-7", variant = "dark" }: BrandMarkProps) {
   const isDark = variant === "dark";
-  const gold = isDark ? "#D4A24C" : "#9E6E1E";
-  const leaf = isDark ? "#4D9440" : "#2F6327";
-  const ink = isDark ? "#FCFBF8" : "#1E2225";
-  const midrib = isDark ? "#1E2225" : "#FCFBF8";
+  const gold = isDark ? "#D8A84E" : "#9E6E1E";
+  const leaf = isDark ? "#49A353" : "#276236";
+  const ink = isDark ? "#FCFBF8" : "#142B1D";
+  const midrib = isDark ? "#142B1D" : "#FCFBF8";
 
   return (
     <svg className={className} viewBox="0 0 64 64" fill="none" aria-hidden="true">
